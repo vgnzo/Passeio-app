@@ -1,0 +1,53 @@
+<div class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-700 text-white text-center px-6">
+
+  <!-- HERO SECTION -->
+  <div class="max-w-lg">
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/854/854878.png"
+      alt="Ícone de mapa"
+      width="90"
+      class="mx-auto mb-6 drop-shadow-lg"
+    />
+
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-3 leading-tight">
+      Descubra seus <span class="text-yellow-300">lugares favoritos</span>
+    </h1>
+
+    <p class="text-blue-100 mb-8 text-lg">
+      Crie sua lista personalizada e mantenha suas viagens e descobertas sempre por perto 🌍
+    </p>
+
+    <!-- BOTÕES -->
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <button
+        *ngIf="!isLoggedIn()"
+        (click)="logarComGoogle()"
+        class="bg-white text-blue-700 font-semibold py-3 px-8 rounded-full flex items-center justify-center gap-3 hover:scale-105 hover:bg-gray-100 shadow-md transition-transform duration-200">
+        <img width="26" src="https://cdn1.iconfinder.com/data/icons/google-s-logo/150/Google_Icons-09-512.png" alt="Google" />
+        Entrar com o Google
+      </button>
+
+      <button
+        *ngIf="isLoggedIn()"
+        (click)="navegar()"
+        class="bg-yellow-400 text-blue-800 font-semibold py-3 px-8 rounded-full hover:bg-yellow-300 hover:scale-105 shadow-md transition-transform duration-200">
+        👋 Olá {{ profile?.name }}, continuar
+      </button>
+    </div>
+  </div>
+
+  <!-- ILUSTRAÇÃO OU FUNDO -->
+  <div class="mt-12 opacity-90">
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/869/869869.png"
+      width="180"
+      alt="Ilustração de viagem"
+      class="mx-auto drop-shadow-lg animate-bounce"
+    />
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="absolute bottom-5 text-blue-100 text-sm">
+    © 2025 Passeio App — criado por Vinicius
+  </footer>
+</div>
